@@ -87,11 +87,13 @@ $("subjectForm").addEventListener("submit",e=>{
   $("subjectForm").reset();$("subjectHours").value=5;saveSubjects();
 });
 
-const views=["dashboard","planner","timetable","tasks","notes","focus"];
+
+const views=["dashboard","planner","timetable","tasks","notes","focus","progress","profile"];
 function showView(name){
   views.forEach(v=>$(v+"View").classList.toggle("active-view",v===name));
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  $("pageName").textContent=name==="tasks"?"Study tasks":name==="focus"?"Focus timer":name==="planner"?"Subject planner":name[0].toUpperCase()+name.slice(1);
+  
+$("pageName").textContent=name==="tasks"?"Study tasks":name==="focus"?"Focus timer":name==="planner"?"Subject planner":name==="progress"?"Weekly Progress":name==="profile"?"My Profile":name[0].toUpperCase()+name.slice(1);
   $("sidebar").classList.remove("open");$("mobileOverlay").classList.remove("show");
   window.scrollTo({top:0,behavior:"smooth"});
 }
