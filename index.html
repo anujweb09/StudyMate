@@ -19,6 +19,7 @@
       <p class="nav-label">WORKSPACE</p>
       <nav class="nav">
         <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="planner"><span>◫</span> Subject planner</button>
         <button class="nav-link" data-view="timetable"><span>▦</span> Timetable</button>
         <button class="nav-link" data-view="tasks"><span>✓</span> Study tasks</button>
         <button class="nav-link" data-view="notes"><span>▤</span> My notes</button>
@@ -56,6 +57,31 @@
           <article class="panel"><div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h3>Today's study tasks</h3></div><button class="text-btn" data-go="tasks">See all →</button></div><div id="dashboardTasks" class="compact-list"><div class="empty-state">No tasks yet. Add your first study task.</div></div></article>
           <article class="panel quote-panel"><span class="quote-mark">“</span><h3>Focus on progress, not perfection.</h3><p>Every page you read and every problem you solve is a step forward.</p><span class="quote-credit">A NOTE TO YOURSELF</span></article>
         </div>
+      </section>
+
+
+      <section class="view" id="plannerView">
+        <div class="page-intro"><p class="eyebrow">ORGANISE YOUR SYLLABUS</p><h1>Subject <span>planner.</span></h1><p class="subtext">Break each subject into small topics, then track what you finish.</p></div>
+        <div class="planner-summary">
+          <div><span class="summary-label">YOUR SUBJECTS</span><strong id="subjectCount">0</strong></div>
+          <div><span class="summary-label">TOPICS COMPLETED</span><strong id="topicDoneCount">0 / 0</strong></div>
+          <div><span class="summary-label">OVERALL SYLLABUS</span><strong id="overallProgress">0%</strong></div>
+        </div>
+        <div class="panel form-panel planner-form-panel">
+          <div class="panel-heading"><div><p class="eyebrow">START WITH A PLAN</p><h3>Add a subject</h3></div><span class="planner-plus">＋</span></div>
+          <form id="subjectForm" class="subject-form">
+            <div class="subject-fields">
+              <label>Subject name<input id="subjectName" placeholder="e.g. Mathematics" required maxlength="45"></label>
+              <label>Weekly study goal (hours)<input id="subjectHours" type="number" min="1" max="60" value="5" required></label>
+            </div>
+            <label>Topics or chapters <span class="field-hint">(optional — separate each topic with a comma or new line)</span>
+              <textarea id="subjectTopics" rows="3" placeholder="e.g. Trigonometry, Differentiation, Integration"></textarea>
+            </label>
+            <button class="pink-btn" type="submit">Create subject plan +</button>
+          </form>
+        </div>
+        <div class="planner-list-heading"><div><p class="eyebrow">YOUR LEARNING ROADMAP</p><h2>My subjects</h2></div><span class="muted-small">Tick topics as you complete them</span></div>
+        <div id="subjectList" class="subject-grid"><div class="empty-state">No subjects yet. Add your first subject above to build your study plan.</div></div>
       </section>
 
       <section class="view" id="timetableView">

@@ -42,11 +42,56 @@ function renderSlots(){
 }
 $("slotForm").addEventListener("submit",e=>{e.preventDefault();slots.push({id:crypto.randomUUID(),time:$("slotTime").value,subject:$("slotSubject").value.trim()});store.set("slots",slots);$("slotForm").reset();renderSlots();});
 
-const views=["dashboard","timetable","tasks","notes","focus"];
+
+let subjects = store.get("subjects");
+function saveSubjects(){store.set("subjects",subjects);renderSubjects();}
+function renderSubjects(){
+  const totalTopics=subjects.reduce((sum,s)=>sum+s.topics.length,0);
+  const doneTopics=subjects.reduce((sum,s)=>sum+s.topics.filter(t=>t.done).length,0);
+  $("subjectCount").textContent=subjects.length;
+  $("topicDoneCount").textContent=`${doneTopics} / ${totalTopics}`;
+  $("overallProgress").textContent=(totalTopics?Math.round(doneTopics/totalTopics*100):0)+"%";
+  $("subjectList").innerHTML=subjects.length?subjects.map(s=>{
+    const done=s.topics.filter(t=>t.done).length, total=s.topics.length, pct=total?Math.round(done/total*100):0;
+    return `<article class="subject-card">
+      <div class="subject-card-top"><div><h3>${escapeHTML(s.name)}</h3><div class="subject-goal">Weekly goal: ${s.hours} hours</div></div><div class="subject-percent">${pct}%</div></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-caption"><span>${done} of ${total} topics completed</span><span>${total?`${total-done} left`:"Add your first topic"}</span></div>
+      <p class="topic-heading">CHAPTERS & TOPICS</p>
+      <div class="subject-topics">${s.topics.length?s.topics.map(t=>`<label class="subject-topic ${t.done?'completed':''}"><input type="checkbox" data-topic-toggle="${s.id}|${t.id}" ${t.done?'checked':''}><span>${escapeHTML(t.name)}</span><button type="button" class="topic-delete" data-topic-delete="${s.id}|${t.id}" aria-label="Delete topic">×</button></label>`).join(""):'<div class="empty-state">No topics added yet.</div>'}</div>
+      <form class="topic-add-form" data-topic-form="${s.id}"><input name="topic" placeholder="Add a chapter or topic..." maxlength="70" required><button type="submit">Add</button></form>
+      <div class="subject-card-footer"><small>Progress is based on completed topics</small><button class="subject-delete" data-subject-delete="${s.id}">Remove subject</button></div>
+    </article>`;
+  }).join(""):'<div class="empty-state">No subjects yet. Add your first subject above to build your study plan.</div>';
+  $("subjectList").querySelectorAll("[data-topic-toggle]").forEach(el=>el.addEventListener("change",()=>{
+    const [sid,tid]=el.dataset.topicToggle.split("|");const sub=subjects.find(x=>x.id===sid);if(sub){const topic=sub.topics.find(x=>x.id===tid);if(topic)topic.done=el.checked;saveSubjects();}
+  }));
+  $("subjectList").querySelectorAll("[data-topic-delete]").forEach(el=>el.addEventListener("click",()=>{
+    const [sid,tid]=el.dataset.topicDelete.split("|");const sub=subjects.find(x=>x.id===sid);if(sub){sub.topics=sub.topics.filter(x=>x.id!==tid);saveSubjects();}
+  }));
+  $("subjectList").querySelectorAll("[data-subject-delete]").forEach(el=>el.addEventListener("click",()=>{
+    subjects=subjects.filter(x=>x.id!==el.dataset.subjectDelete);saveSubjects();
+  }));
+  $("subjectList").querySelectorAll("[data-topic-form]").forEach(form=>form.addEventListener("submit",e=>{
+    e.preventDefault();const input=form.elements.topic;const name=input.value.trim();if(!name)return;
+    const sub=subjects.find(x=>x.id===form.dataset.topicForm);if(sub){sub.topics.push({id:crypto.randomUUID(),name,done:false});saveSubjects();}
+  }));
+}
+$("subjectForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("subjectName").value.trim(),hours=Number($("subjectHours").value);
+  if(!name||!Number.isFinite(hours)||hours<1||hours>60)return;
+  const raw=$("subjectTopics").value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+  const unique=[...new Set(raw)];
+  subjects.unshift({id:crypto.randomUUID(),name,hours,topics:unique.map(topic=>({id:crypto.randomUUID(),name:topic,done:false}))});
+  $("subjectForm").reset();$("subjectHours").value=5;saveSubjects();
+});
+
+const views=["dashboard","planner","timetable","tasks","notes","focus"];
 function showView(name){
   views.forEach(v=>$(v+"View").classList.toggle("active-view",v===name));
   document.querySelectorAll(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
-  $("pageName").textContent=name==="tasks"?"Study tasks":name==="focus"?"Focus timer":name[0].toUpperCase()+name.slice(1);
+  $("pageName").textContent=name==="tasks"?"Study tasks":name==="focus"?"Focus timer":name==="planner"?"Subject planner":name[0].toUpperCase()+name.slice(1);
   $("sidebar").classList.remove("open");$("mobileOverlay").classList.remove("show");
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -62,4 +107,4 @@ function stopTimer(){clearInterval(interval);interval=null;running=false;$("star
 document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{stopTimer();document.querySelectorAll(".preset").forEach(x=>x.classList.remove("active"));b.classList.add("active");duration=Number(b.dataset.minutes)*60;remaining=duration;$("timerStatus").textContent="Ready when you are";updateTimer();}));
 $("startTimer").addEventListener("click",()=>{if(running){stopTimer();$("timerStatus").textContent="Paused";return;}if(remaining<=0)remaining=duration;running=true;$("startTimer").textContent="Pause";$("timerStatus").textContent="You're doing great";interval=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){stopTimer();sessions++;store.set("sessions",sessions);refreshDashboard();$("timerStatus").textContent="Session complete — well done!";$("startTimer").textContent="Start again";}},1000);});
 $("resetTimer").addEventListener("click",()=>{stopTimer();remaining=duration;$("timerStatus").textContent="Ready when you are";updateTimer();});
-renderTasks();renderNotes();renderSlots();refreshDashboard();updateTimer();
+renderTasks();renderNotes();renderSlots();renderSubjects();refreshDashboard();updateTimer();
