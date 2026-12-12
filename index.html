@@ -9,6 +9,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<meta name="description" content="StudyMate is your personal study space to plan subjects, manage study tasks, create notes, track daily study hours and monitor weekly progress.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://anujweb09.github.io/StudyMate/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="StudyMate | Your Study Space">
+<meta property="og:description" content="Plan your studies, track progress and stay focused with StudyMate.">
+<meta property="og:url" content="https://anujweb09.github.io/StudyMate/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "StudyMate",
+  "url": "https://anujweb09.github.io/StudyMate/",
+  "applicationCategory": "EducationalApplication",
+  "description": "A personal study planner with notes, tasks, timetable and study progress tracking.",
+  "operatingSystem": "Any"
+}
+</script>
 </head>
 <body>
   <div class="app-shell">
@@ -24,6 +45,10 @@
         <button class="nav-link" data-view="tasks"><span>✓</span> Study tasks</button>
         <button class="nav-link" data-view="notes"><span>▤</span> My notes</button>
         <button class="nav-link" data-view="focus"><span>◷</span> Focus timer</button>
+        
+<button class="nav-link" data-view="progress">Weekly Progress</button>
+<button class="nav-link" data-view="profile">My Profile</button>
+
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-tip"><span class="tip-icon">✦</span><b>Small steps add up.</b><p>Stay consistent. Your progress matters.</p></div>
@@ -104,6 +129,13 @@
         <div class="focus-wrap panel"><div class="focus-label">YOUR FOCUS SESSION</div><div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small id="timerStatus">Ready when you are</small></div></div><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min</button></div><div class="timer-controls"><button class="pink-btn" id="startTimer">Start focus</button><button class="light-btn" id="resetTimer">Reset</button></div><p class="muted-small">Tip: Pick one task, silence distractions, and take a break when you're done.</p></div>
       </section>
 
+<section id="progress" class="view">
+  <div id="study-progress-root"></div>
+</section>
+
+<section id="profile" class="view">
+  <div id="study-profile-root"></div>
+</section>
       <footer class="footer">Made for learning, one day at a time <span>✿</span></footer>
     </main>
   </div>
