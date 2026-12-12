@@ -1,0 +1,1 @@
+User-agent: *\nAllow: /\nSitemap: https://anujweb09.github.io/StudyMate/sitemap.xml\n
