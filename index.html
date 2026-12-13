@@ -13,12 +13,10 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://anujweb09.github.io/StudyMate/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="StudyMate | Your Study Space">
 <meta property="og:description" content="Plan your studies, track progress and stay focused with StudyMate.">
 <meta property="og:url" content="https://anujweb09.github.io/StudyMate/">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,14 +44,12 @@
         <button class="nav-link" data-view="tasks"><span>✓</span> Study tasks</button>
         <button class="nav-link" data-view="notes"><span>▤</span> My notes</button>
         <button class="nav-link" data-view="focus"><span>◷</span> Focus timer</button>
-        
-<button class="nav-link" data-view="progress">Weekly Progress</button>
-<button class="nav-link" data-view="profile">My Profile</button>
-
+        <button class="nav-link" data-view="progress">Weekly Progress</button>
+        <button class="nav-link" data-view="profile">My Profile</button>
       </nav>
       <div class="sidebar-bottom">
         <div class="sidebar-tip"><span class="tip-icon">✦</span><b>Small steps add up.</b><p>Stay consistent. Your progress matters.</p></div>
-        <div class="profile"><div class="avatar">S</div><div><b>Student space</b><small>Keep learning</small></div><span class="profile-menu">•••</span></div>
+        <div class="profile"><div class="avatar" id="sidebarAvatar">S</div><div><b id="sidebarName">Student space</b><small>Keep learning</small></div><span class="profile-menu">•••</span></div>
       </div>
     </aside>
 
@@ -61,7 +57,7 @@
       <header class="topbar">
         <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
         <div class="breadcrumb">Workspace <span>/</span> <b id="pageName">Dashboard</b></div>
-        <div class="top-actions"><span class="today-pill" id="todayLabel">Today</span><div class="top-avatar">S</div></div>
+        <div class="top-actions"><span class="today-pill" id="todayLabel">Today</span><div class="top-avatar" id="topAvatar">S</div></div>
       </header>
 
       <section class="view active-view" id="dashboardView">
@@ -84,7 +80,6 @@
           <article class="panel quote-panel"><span class="quote-mark">“</span><h3>Focus on progress, not perfection.</h3><p>Every page you read and every problem you solve is a step forward.</p><span class="quote-credit">A NOTE TO YOURSELF</span></article>
         </div>
       </section>
-
 
       <section class="view" id="plannerView">
         <div class="page-intro"><p class="eyebrow">ORGANISE YOUR SYLLABUS</p><h1>Subject <span>planner.</span></h1><p class="subtext">Break each subject into small topics, then track what you finish.</p></div>
@@ -130,18 +125,27 @@
         <div class="focus-wrap panel"><div class="focus-label">YOUR FOCUS SESSION</div><div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><small id="timerStatus">Ready when you are</small></div></div><div class="timer-presets"><button class="preset active" data-minutes="25">25 min</button><button class="preset" data-minutes="15">15 min</button><button class="preset" data-minutes="5">5 min</button></div><div class="timer-controls"><button class="pink-btn" id="startTimer">Start focus</button><button class="light-btn" id="resetTimer">Reset</button></div><p class="muted-small">Tip: Pick one task, silence distractions, and take a break when you're done.</p></div>
       </section>
 
-<section id="progress" class="view">
-  <div id="study-progress-root"></div>
-</section>
+      <section id="progressView" class="view">
+        <div class="page-intro"><p class="eyebrow">YOUR STUDY ACTIVITY</p><h1>Weekly <span>progress.</span></h1><p class="subtext">Track your study hours and build a steady routine.</p></div>
+        <div class="progress-overview">
+          <article class="progress-metric"><small>HOURS THIS WEEK</small><strong id="weekHours">0h</strong><small>Total logged study time</small></article>
+          <article class="progress-metric"><small>DAILY AVERAGE</small><strong id="dailyAverage">0h</strong><small>Across the last 7 days</small></article>
+          <article class="progress-metric"><small>WEEKLY TARGET</small><strong id="weeklyTargetLabel">10h</strong><small id="targetStatus">Set your target and start logging</small></article>
+        </div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">LAST 7 DAYS</p><h3>Your study hours</h3></div></div><div class="weekly-chart" id="weeklyChart"></div></article>
+        <article class="panel log-panel"><div class="panel-heading"><div><p class="eyebrow">DAILY TRACKER</p><h3>Log study hours</h3></div></div><form id="hoursForm" class="hours-form"><label>Date<input id="hoursDate" type="date" required></label><label>Hours studied<input id="hoursAmount" type="number" min="0.25" max="24" step="0.25" placeholder="e.g. 2" required></label><button class="pink-btn" type="submit">Save hours</button></form></article>
+      </section>
 
-<section id="profile" class="view">
-  <div id="study-profile-root"></div>
-</section>
+      <section id="profileView" class="view">
+        <div class="page-intro"><p class="eyebrow">PERSONALISE YOUR SPACE</p><h1>My <span>profile.</span></h1><p class="subtext">Choose your display name and weekly study target.</p></div>
+        <article class="panel profile-settings"><div class="panel-heading"><div><p class="eyebrow">YOUR PREFERENCES</p><h3>Profile settings</h3></div></div><form id="profileForm" class="profile-form"><label>Display name<input id="profileName" type="text" maxlength="35" required></label><label>Weekly study target (hours)<input id="profileTarget" type="number" min="1" max="100" step="1" required></label><button class="pink-btn" type="submit">Save preferences</button></form></article>
+        <article class="panel privacy-note"><h3>Your data stays on this device</h3><p>StudyMate stores your subjects, tasks, notes, profile and study-hour logs in this browser local storage. Clearing browser data may remove saved information.</p></article>
+      </section>
       <footer class="footer">Made for learning, one day at a time <span>✿</span></footer>
     </main>
   </div>
   <div class="mobile-overlay" id="mobileOverlay"></div>
   <script src="script.js"></script>
-<script src="study-progress.js"></script>
+  <script src="study-progress.js"></script>
 </body>
 </html>

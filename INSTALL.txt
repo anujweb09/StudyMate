@@ -1,0 +1,27 @@
+STUDYMATE COMPLETE FIX
+
+This package replaces only these existing repository files:
+- index.html
+- robots.txt
+- sitemap.xml
+
+Do not delete or replace script.js, style.css, study-progress.js, or favicon.svg.
+The current style.css already contains the progress/profile styles and is intentionally preserved.
+
+Upload all three files together to the ROOT of the existing repository:
+https://github.com/anujweb09/StudyMate
+
+On GitHub:
+1. Open the repository.
+2. Choose Add file > Upload files.
+3. Extract this ZIP first, then upload index.html, robots.txt, and sitemap.xml from the extracted folder.
+4. GitHub will ask to replace the existing files. Confirm all three.
+5. Commit changes once with message: Fix StudyMate progress, profile and SEO files.
+
+After GitHub Pages finishes publishing, test:
+- https://anujweb09.github.io/StudyMate/
+- https://anujweb09.github.io/StudyMate/robots.txt
+- https://anujweb09.github.io/StudyMate/sitemap.xml
+
+The site stores planner/tasks/notes/profile/study logs in browser localStorage.
+Google indexing and ranking are controlled by Google and are not guaranteed by these files.
